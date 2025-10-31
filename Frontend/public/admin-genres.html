@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление Жанрами</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Управление Жанрами</h1>
+        <a href="/admin.html">Назад в админку</a>
+        <form id="data-form">
+            <h2 id="formTitle">Добавить Жанр</h2>
+            <input type="hidden" id="data-id">
+            <div class="form-group">
+                <label for="name">Название:</label>
+                <input type="text" id="name" required>
+            </div>
+            <button type="submit" id="submitBtn">Добавить</button>
+            <button type="button" id="cancelBtn" class="hidden">Отмена</button>
+        </form>
+        <h2>Список Жанров</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="data-table"></tbody>
+        </table>
+    </div>
+    <script src="/script/admin-crud.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const config = {
+                endpoint: 'genres',
+                tableColumns: ['id', 'name'],
+                formFields: ['name']
+            };
+            new CrudManager(config);
+        });
+    </script>
+</body>
+</html>

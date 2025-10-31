@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление Книгами</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Управление Книгами</h1>
+        <a href="/admin.html">Назад в админку</a>
+        <form id="data-form">
+            <h2 id="formTitle">Добавить Книгу</h2>
+            <input type="hidden" id="data-id">
+            
+            <div class="form-group">
+                <label for="name">Название:</label>
+                <input type="text" id="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="price">Цена:</label>
+                <input type="number" id="price" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bookPhoto">Изображение:</label>
+                <input type="file" id="bookPhoto" accept="image/*">
+                <div id="photoPreview"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="genreId">Жанр:</label>
+                <select id="genreId" required></select>
+            </div>
+             <div class="form-group">
+                <label for="authorId">Автор:</label>
+                <select id="authorId" required></select>
+            </div>
+             <div class="form-group">
+                <label for="publishingHouseId">Издательство:</label>
+                <select id="publishingHouseId" required></select>
+            </div>
+            
+            <button type="submit" id="submitBtn">Добавить</button>
+            <button type="button" id="cancelBtn" class="hidden">Отмена</button>
+        </form>
+        
+        <h2>Список Книг</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Изображение</th>
+                    <th>Название</th>
+                    <th>Цена</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="data-table"></tbody>
+        </table>
+    </div>
+    <script src="/script/admin-books.js"></script>
+</body>
+</html>

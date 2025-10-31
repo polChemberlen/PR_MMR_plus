@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжный магазин</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body>
+    <header>
+        <h1>Книжный Магазин</h1>
+        <nav>
+            <a href="/login.html" class="auth-link">Вход</a>
+            <a href="/register.html" class="auth-link">Регистрация</a>
+            <a href="/profile.html" id="profile-link" style="display:none;">Профиль</a>
+            <a href="/admin.html" id="admin-link" style="display:none;">Админка</a>
+            <a href="#" id="logout-link" style="display:none;">Выйти</a>
+        </nav>
+    </header>
+
+    <main id="book-container">
+        <p>Загрузка каталога...</p>
+    </main>
+
+    <script src="/script/authState.js"></script>
+    <script src="/script/catalog.js"></script>
+</body>
+</html>

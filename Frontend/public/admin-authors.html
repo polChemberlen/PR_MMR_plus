@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление Авторами</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Управление Авторами</h1>
+        <a href="/admin.html">Назад в админку</a>
+        <form id="data-form">
+            <h2 id="formTitle">Добавить Автора</h2>
+            <input type="hidden" id="data-id">
+            <div class="form-group">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" required>
+            </div>
+             <div class="form-group">
+                <label for="surname">Фамилия:</label>
+                <input type="text" id="surname" required>
+            </div>
+            <button type="submit" id="submitBtn">Добавить</button>
+            <button type="button" id="cancelBtn" class="hidden">Отмена</button>
+        </form>
+        <h2>Список Авторов</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Фамилия</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="data-table"></tbody>
+        </table>
+    </div>
+    <script src="/script/admin-crud.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const config = {
+                endpoint: 'authors',
+                tableColumns: ['id', 'name', 'surname'],
+                formFields: ['name', 'surname']
+            };
+            new CrudManager(config);
+        });
+    </script>
+</body>
+</html>
